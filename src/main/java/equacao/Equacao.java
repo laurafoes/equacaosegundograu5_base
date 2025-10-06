@@ -56,8 +56,8 @@ public class Equacao {
      * @return Um real com o delta da equacao
      */
     public double getDelta() {
-        //Cálculo delta      
-        return Double.NaN;
+        double delta = ((this.valorB * this.valorB) - (4 * this.valorA * this.valorC));
+        return delta;
     }
 
     
@@ -67,8 +67,13 @@ public class Equacao {
      * @return Um real com a primeira raiz.
      */
     public double getRaiz1() {
-        //Cálculo x1  
-        return 0;
+    double delta = Math.pow(this.valorB, 2) - 4 * this.valorA * this.valorC;
+    
+        if (delta < 0) {
+            return Double.NaN;
+        }
+
+        return (-this.valorB + Math.sqrt(delta)) / (2 * this.valorA);
     }
     
     /**
@@ -77,7 +82,10 @@ public class Equacao {
      * @return Um real com a segunda raiz.
      */
     public double getRaiz2() {
-        //Cálculo x2  
-        return 0;
+        double delta = Math.pow(this.valorB, 2) - 4 * this.valorA * this.valorC;
+        if (delta < 0) {
+            return Double.NaN;
+        }
+            return (-this.valorB - Math.sqrt(delta)) / (2 * this.valorA);
+        }
     }
-}

@@ -2,9 +2,29 @@ package calculadora;
 
 import equacao.Equacao;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+
 class TestEquacao {
+    
+     /**
+     * Testa o cálculo do delta para diferentes equações do segundo grau.
+     * Formato: a, b, c, deltaEsperado
+     */
+    @ParameterizedTest
+    @CsvSource(value = {
+        "2.0;1.0;-3.0;25.0",    // 2x^2 + x - 3 -> Δ = 25
+        "1.0;14.0;49.0;0.0",    // x^2 + 14x + 49 -> Δ = 0
+        "1.0;1.0;1.0;-3.0"      // x^2 + x + 1 -> Δ = -3
+    }, delimiter = ';')
+            
+    void testGetDelta(double a, double b, double c, double deltaEsperado) {
+        Equacao equacao = new Equacao(a, b, c);
+        double deltaFeito = equacao.getDelta();
+        assertEquals(deltaEsperado, deltaFeito, 0.0001);
+    }
 
     /**
      * 2x^2 + x - 3 = 0
